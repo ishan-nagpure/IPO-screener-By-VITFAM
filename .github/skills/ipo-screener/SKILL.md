@@ -118,3 +118,44 @@ Also give **bear / base / bull listing-price scenarios** with their assumptions,
 - **Stub-period P/E.** Annualize 6- or 9-month earnings carefully and flag seasonality before claiming a discount to peers.
 - **Do not recommend** a personal allocation, borrowing to invest, or trade execution. For a personal decision, name the unknowns (time horizon, risk capacity, liquidity needs, existing exposure) and keep it general.
 - **Personal data.** Check registrar allotment status only if the user asks about their application, and never ask for PAN or application numbers beyond what they volunteer.
+
+
+# 100-Point Day-1 Listing Gains IPO Scorecard (2:30–2:45 PM IST Cutoff Edition)
+
+## Hard Veto Rule (Evaluated First)
+- **Governance / Litigation Override:** If severe governance red flags, qualified audit remarks, regulatory bans, or material undisclosed litigation exist, force `SKIP (GOVERNANCE / LITIGATION VETO)` regardless of total score.
+
+---
+
+## Scoring Matrix (100 Points Total)
+
+| Driver & Weight | Sub-Metric | 0 Points (Weak) | Mid-Tier (Moderate) | Full Points (Strong) |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Order-Book Demand at Cutoff** (30 pts) | QIB Multiple at 2:30/2:45 PM (14 pts) | `< 3x` | `~15x` (7 pts) | `>= 30x` (14 pts) |
+| | Midday QIB Surge: 1:00 PM to Cutoff (6 pts) | `< +2x` jump | `+6x` jump (3 pts) | `>= +12x` jump (6 pts) |
+| | NII Multiple: 65% bNII / 35% sNII (7 pts) | `< 4x` blended | `~12x` blended (3.5 pts) | `>= 25x` blended (7 pts) |
+| | Bids at Upper Price Band (3 pts) | `< 85%` at cap price | `85% - 94.9%` (1.5 pts) | `>= 95%` at cap price (3 pts) |
+| **2. Anchor Book Quality** (10 pts) | Anchor Portion Fill (4 pts) | `< 75%` of max QIB anchor | `75% - 99%` filled (2 pts) | Full `60%` QIB anchor filled (4 pts) |
+| | Domestic MF, Insurer & Long-Only FPI Share (6 pts) | `< 40%` (regulatory floor) | `~52%` (3 pts) | `>= 65%` institutional share (6 pts) |
+| **3. Valuation & Step-Up** (20 pts) | Post-Issue P/E or EV/EBITDA vs. Peers (13 pts) | `>= 20%` peer premium | At peer parity (7 pts) | `>= 15%` peer discount (13 pts) |
+| | Pre-IPO Step-Up Multiple: Cap / WACA (7 pts) | `>= 4.0x` pre-IPO cost | `~2.75x` (3.5 pts) | `<= 1.5x` pre-IPO cost (7 pts) |
+| **4. GMP & Trajectory** (15 pts) | Day-3 Cutoff GMP % (10 pts) | `<= 0%` | `~17.5%` (5 pts) | `>= 35%` (10 pts) |
+| | GMP Trend: Post-Anchor to Day-3 Cutoff (5 pts) | Drops `> 1%` | Flat `-1%` to `+1.9%` (3 pts) | Rises `>= +2%` (5 pts) |
+| **5. Size, Float & OFS** (10 pts) | Total Issue Size (4 pts) | `> Rs 3,500 Cr` (1 pt) | `Rs 1,201 - Rs 3,500 Cr` (2.5 pts) | `<= Rs 1,200 Cr` (4 pts) |
+| | Fresh Issue vs. OFS Mix (4 pts) | Full OFS (`0%` fresh) | `50%` Fresh / `50%` OFS (2 pts) | `>= 75%` Fresh Issue (4 pts) |
+| | Day-1 Float Structure (2 pts) | Reg 6(1): 50% QIB / 35% Retail (1 pt) | — | Reg 6(2): 75% QIB / 10% Retail (2 pts) |
+| **6. Market & Streak** (10 pts) | 5-Day Midcap Trend & India VIX (4 pts) | Index `<= -2%` or VIX `> 18` | Flat index, normal VIX (2 pts) | Index `>= +2%` & VIX `< 15` (4 pts) |
+| | 5-Day FII + DII Net Cash Flow (2 pts) | Net outflow (0.5 pts) | — | Net inflow (2 pts) |
+| | Last 5 Mainboard IPOs Hit Rate (4 pts) | 0 - 1` listed in green | `3` of 5 in green (2.4 pts) | `5` of 5 in green (4 pts) |
+| **7. Fundamentals & Veto** (5 pts + Override) | Latest FY Profitability & Revenue Growth (5 pts) | Loss-making & `< 15%` growth | Profitable (3 pts) or `>= 15%` growth (2 pts) | Profitable + >= 15% YoY growth (5 pts) |
+| | Governance / Litigation Override | Serious red flag -> Forces SKIP | — | Clean audit & no material disputes |
+
+---
+
+## Decision Thresholds & Tie-Breaker Formula
+
+- **75.0 - 100.0 (STRONG APPLY):** High institutional conviction, tight float, and supportive market regime.
+- **60.0 - 74.9 (SELECTIVE APPLY):** Apply only if gmp_day3_cutoff_pct >= 15.0% and broader indices are not in a sharp drawdown.
+- **< 60.0 or Veto Triggered (SKIP):** Insufficient margin of safety for a Day-1 listing trade.
+- **Expected Value Tie-Breaker (for overlapping IPOs):**
+  Expected Value (Rs) = Cutoff GMP per Lot (Rs) * min(1.0, 1 / Estimated Final Retail Oversubscription)
