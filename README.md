@@ -2,7 +2,7 @@
  
 An agent skill that screens Indian IPOs (Mainboard and SME) for **short-term listing gains**, using only **freshly fetched** data from SEBI filings, NSE/BSE and other trusted sources, and shows you every data point behind its verdict.
  
-Built by [VITFAM](https://github.com/ishan-nagpure) (VIT Finance & Management Club, VIT Chennai).
+Built by [VITFAM](https://www.instagram.com/vitfam_/) (VIT Finance & Management Club, VIT Chennai).
  
 > **Read [CAUTION.md](CAUTION.md) before using this.** This is educational research tooling, not investment advice.
  
