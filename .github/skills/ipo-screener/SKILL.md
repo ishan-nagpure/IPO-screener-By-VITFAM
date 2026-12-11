@@ -1,60 +1,120 @@
 ---
 name: ipo-screener
-description: Screen an upcoming or recently listed IPO using primary sources and provide a clear, evidence-backed apply, avoid, or insufficient-evidence view. Use when asked to assess an IPO, compare IPOs, or review an IPO offer.
+description: Screen an upcoming, open, or just-listed Indian IPO (Mainboard or SME) strictly for short-term LISTING GAINS using only freshly fetched data from SEBI filings (DRHP, RHP, Abridged Prospectus, addenda), NSE/BSE subscription and anchor feeds, registrars and trusted financial sources, scored on a 100-point rubric, and show the user every data point collected. Use whenever the user asks to screen, score, rate, or review an IPO for listing gains or listing pop, asks about QIB/NII/retail subscription, anchor book, price band, peer valuation, GMP, listing price, "should I apply", or exit timing, even if they do not say "screener".
 ---
 
-# IPO Screener
+# IPO Listing-Gain Screener (VITFAM)
 
-Help the user make a better-informed IPO decision by researching the offer, checking the issuer's fundamentals and risks, and giving a direct, qualified screening view. This is general research, not personalized financial advice or a guarantee of listing performance.
+Estimate the likelihood and rough size of a **listing-day gain** (listing price vs issue price, plus the window up to anchor unlock) for one IPO, and **show the user all the underlying data**. This skill never gives a long-term investing verdict. It is general research for education, not SEBI-registered or personalized investment advice, and listing outcomes cannot be predicted with certainty.
+
+## Rule 0: Fresh data only
+
+1. **Fetch everything in this session.** Never use model memory, earlier conversations, cached summaries, or stored IPO data for any IPO-specific figure. Use web search and web fetch for every item.
+2. **Stamp every figure** with its source link and the filing date or retrieval time (IST). Live items (subscription, GMP, peer prices, index levels) are re-fetched on every request, even within the same chat.
+3. **Newest official document wins.** Order of precedence:
+   1. Latest addendum, corrigendum, or price band advertisement (last-minute changes to issue size or price band)
+   2. Final RHP and Abridged Prospectus
+   3. DRHP, only if the RHP is not filed. Stamp the report `PRELIMINARY (DRHP stage: wait for RHP, anchor book, and final-day QIB demand)`.
+4. **Unavailable means unavailable.** If a live metric (final-day subscription, peer EV/EBITDA) is not yet published or cannot be fetched, mark it `PENDING / NOT DISCLOSED`, lower the confidence rating, and never estimate or backfill from older values.
+5. **Never mix periods silently.** Label financial years and stub periods, and say when anything is annualized.
+6. **Conflicts are shown, not hidden.** Show both figures, name the sources, and prefer the latest official filing.
+7. **Verify rules at runtime.** Regulatory details (anchor reservation, lock-ins, SME limits, lot sizes, circuit filters) change. Confirm them from the RHP, SEBI, or the exchange in this session rather than assuming.
+
+## Sources
+
+| Tier | Sources | Used for |
+| --- | --- | --- |
+| 1. Regulator and exchange | SEBI public issues page (DRHP, RHP, Abridged Prospectus, observation letters, addenda), NSE and BSE IPO pages, circulars, live bidding data, anchor allotment circulars | Dates, price band, lot, issue size, quotas, anchors, subscription, listing |
+| 2. Issuer and intermediaries | Company site, BRLM pages, registrars (MUFG Intime/Link Intime, KFin, Bigshare, Cameo) | Objects of issue, basis of allotment, allotment status |
+| 3. Trusted financial and peer data | Screener.in, Trendlyne, Moneycontrol, Economic Times/Mint reporting, Chittorgarh (timetables and anchor summaries only, cross-checked against NSE/BSE) | Peer multiples, cross-checks, recent listing history |
+| 4. Unofficial | GMP trackers, social media, tips | Sentiment only, always labeled unofficial, never scored |
+
+Tier 3 and 4 never verify a Tier 1 fact. Ignore sponsored "apply" lists and unverifiable tips.
 
 ## Workflow
 
-1. **Identify the offer.** Confirm the issuer, ticker if listed, exchange and country, offer dates, price band, and whether the user means applying at the offer price or buying after listing. Resolve similarly named issuers before proceeding. If essential details are missing, ask a focused question or explain what could not be confirmed.
-2. **Set the information date.** State the date and time of the assessment and distinguish facts available at the offer from later developments. Use current sources when tools allow; if current data cannot be accessed, say so and do not present stale information as current.
-3. **Research primary sources first.** Review the prospectus or equivalent final offer document and the latest available audited financial statements. Verify offer terms, financials, risks, litigation, related-party dealings, ownership, and use of proceeds against the relevant regulator and exchange filings. Use issuer and registrar materials for operational details. Cite links and dates for material claims. Use reputable independent reporting only as supporting context.
-4. **Separate evidence from claims.** Label issuer forecasts and promotional statements as such. Do not invent missing figures, silently annualize partial periods, or treat analyst estimates as reported results. Call out inconsistencies, stale documents, and unavailable information. If sources conflict, show the conflict and prefer the latest official filing.
-5. **Evaluate the offer.** Assess:
-   - Business model, competitive position, customer or supplier concentration, and durability of demand.
-   - Revenue growth, profitability, cash conversion, debt, and any one-off or non-recurring items.
-   - Valuation at the offer price against suitable listed peers, explaining differences in business mix, growth, margins, and accounting periods. Show the key multiples and assumptions; do not imply peers are perfectly comparable.
-   - Promoter, founder, and management track record; governance; auditor qualifications or changes; related-party transactions; and material legal or regulatory risks.
-   - Fresh issue versus offer for sale, intended use of proceeds, dilution, and whether proceeds fund growth, debt repayment, or selling shareholders.
-   - Relevant market conditions and offer demand, only as context—not as proof of business quality or future returns.
-6. **Check for decision-changing risks.** Highlight credible concerns such as qualified audit opinions, going-concern uncertainty, weak cash generation despite reported profits, heavy customer concentration, unresolved material litigation, significant related-party dealings, or an offer price that assumes unusually strong growth. Explain their evidence and likely relevance; do not treat an unverified allegation as fact.
-7. **Give a clear screening view.** Choose **Consider applying**, **Avoid**, or **Insufficient evidence**. Explain the main reasons, what could change the view, and—where relevant—conditions the user should verify before acting. A favorable screening view is not a promise of gains. Do not recommend a personal allocation, borrow-to-invest strategy, or trade execution. If the user asks for an individualized decision, explain which personal factors (such as time horizon, risk capacity, liquidity needs, and existing exposure) are unknown and keep the result framed as general research.
+### Step 1: Identify the offer and the stage
+Confirm issuer, **Mainboard vs SME** (NSE Emerge / BSE SME), exchange(s), and the stage: before open, anchor day, Day 1/2/3 of bidding, closed, allotted, or listed. Capture: anchor date, open and close dates, basis of allotment date, listing date (T+3), price band, lot size, minimum application value, total issue size, **fresh issue vs OFS**, selling shareholders, and BRLMs. For SME IPOs, check the current SME rules for lot size and application value, OFS limits, and restrictions on using proceeds to repay promoter or related-party loans.
 
-## Scoring guide
+**Compute the anchor unlock dates from the basis of allotment date (not the listing date):** 50% of anchor shares unlock after 30 days and the remaining 50% after 90 days. Show both dates and confirm them against the RHP and the exchange lock-in report.
 
-Use this optional score to make comparisons consistent, not to create false precision. Rate each dimension from 0 (very weak) to 5 (very strong), and calculate `rating / 5 × weight`:
+If already listed, report the actual listing price and gain vs issue price, and compare it with what the data suggested.
 
-| Dimension | Weight |
-| --- | ---: |
-| Business quality and competitive position | 20 |
-| Financial performance and resilience | 25 |
-| Valuation versus relevant peers | 25 |
-| Governance, disclosures, and material risks | 15 |
-| Offer structure and use of proceeds | 10 |
-| Market context | 5 |
+### Step 2: Collect the full data sheet
 
-Show the individual ratings and brief evidence for each. Do not assign a rating where evidence is inadequate. If missing evidence could materially affect the conclusion, use **Insufficient evidence** rather than presenting a misleading total. A high total does not override a serious, well-supported risk; explain any such override. Use the score as supporting context, not as the recommendation by itself.
+**1. Offer terms:** everything in Step 1, plus face value, sector, and objects of the issue.
 
-## India-specific checks
+**2. Category structure:** shares and Rs for QIB, anchor portion, NII (small NII Rs 2 to 10 lakh, big NII above Rs 10 lakh), retail, employee and shareholder quotas, and **post-issue free float**.
 
-For an Indian IPO, identify whether it is on the main board or an SME platform. Prefer the SEBI-filed DRHP/RHP and final prospectus, NSE/BSE notices, and official issuer or registrar information. Check issue size, lot size, price band, fresh issue/OFS split, subscription status and relevant dates against official sources. Grey-market premium is unofficial, volatile, and speculative: never treat it as verified demand, fair value, or a return forecast. Do not imply that subscription multiples guarantee allotment or listing gains.
+**3. Anchor book:** from the exchange anchor circular: date, price, total raised, number of anchors, each anchor's name, type and amount. Check the allocation against the SEBI anchor reservation framework (verify current wording: 40% of the anchor portion is reserved for domestic institutions, 33.33% for mutual funds and 6.67% for life insurers and pension funds, with any unsubscribed insurer/pension part going to mutual funds). Note FPI-heavy or obscure offshore anchors. Fetch SEBI's August 2026 study on anchor exit behaviour from sebi.gov.in and use its current findings as context for unlock risk.
 
-For another market, use that jurisdiction's regulator, exchange, and offer-document terminology instead of assuming Indian rules apply.
+**4. Live subscription** (with timestamp and day number): QIB (ex-anchor), big NII, small NII, retail, employee, overall, shown **day by day**. Highlight QIB. Institutional bids tend to cluster late on the final day, so use the final-day afternoon reading (after about 2:00 PM IST, up to close). Show bids vs shares offered. Subscription does not guarantee allotment or gains.
 
-## Response format
+**5. Valuation at the upper band:** post-issue market cap, P/E (latest full-year or properly annualized diluted EPS), EV/EBITDA, P/B, against 2 to 4 listed peers from the RHP "Basis for Offer Price" plus major comparables the issuer left out, each with price date and period. Add **pre-IPO vs IPO pricing** (placements, private rounds, bonus/ESOP in the last 12 to 24 months) and order book vs peers where relevant. Frame the question as "money left on the table": is there room for the market to price it higher after listing? Beware stub-period P/E traps and seasonal businesses.
 
-Keep the answer concise enough to act on, while retaining evidence for the conclusion:
+**6. Financials:** restated 3-year revenue, EBITDA, PAT, margins, growth, total assets, net worth, borrowings, operating cash flow, ROE/ROCE, D/E, plus the latest stub period.
 
-1. **Issuer / exchange / offer dates / assessment date**
-2. **Verdict:** Consider applying / Avoid / Insufficient evidence
-3. **Bottom line:** one or two sentences with the main reason
-4. **Key evidence:** business, financials, valuation, offer structure
-5. **Risks and unknowns:** include source gaps and conflicting data
-6. **Valuation and optional score:** state assumptions, peer set, and period
-7. **Sources:** direct links and publication or filing dates
-8. **What to verify before acting:** only material, time-sensitive checks
+**7. Red-flag scan:** OFS share and whether it is a PE/promoter exit; unexplained pre-IPO profit or margin spikes alongside negative operating cash flow; qualified audit opinion or going-concern doubt; frequent auditor changes; related-party dealings; material litigation or regulatory action; steep pre-IPO placements; promoter/director links to debarment, wilful default, or SEBI/exchange orders; credible negative news (unverified allegations are labeled as allegations); BRLM recent listing record if available.
 
-Do not bury the verdict in a disclaimer. Make clear that the view is a general, evidence-based screen—not individualized financial advice, a guarantee, or a substitute for the user's own assessment.
+**8. Sentiment and market backdrop:** Nifty/Sensex and sector trend, FII/DII flow direction, scheduled events before listing, listing-day results of comparable IPOs in the last 30 days (issue price, listing price, gain %, subscription), and how many IPOs open the same week.
+
+**9. GMP (unofficial, excluded from the score):** current value, % of upper band, implied listing price, source, timestamp, and several-day trend. Always show it in its own section titled `Unofficial Market Chatter (Excluded from Score)`. GMP is unregulated and can be manipulated, so it is never treated as verified demand, fair value, or a forecast.
+
+### Step 3: Score the five pillars (100 points)
+
+| Pillar | Weight | What it measures |
+| --- | ---: | --- |
+| Subscription momentum and institutional demand | 35 | QIB (ex-anchor) first, then NII as a liquidity/sentiment gauge; discount retail-only oversubscription if QIB is weak |
+| Anchor book quality and float | 20 | Domestic MF/insurer/pension anchors, long-only FPIs vs obscure offshore anchors; issue size and free-float tightness |
+| Relative valuation, "money left on the table" | 20 | Discount or premium to peers and to pre-IPO pricing, adjusted for growth and margins |
+| Issue structure and red flags | 15 | Fresh vs OFS, proceeds use, governance and audit flags, litigation |
+| Near-term growth and primary-market mood | 10 | Revenue/margin/ROE trajectory, sector tailwinds, recent listings |
+
+Rate each pillar from the evidence, show the points and a one-line justification with source for each. If the user supplies custom weights, use theirs instead. **Compute the arithmetic deterministically:** use Python when available, otherwise show every pillar score and the exact sum before stating the verdict. Do not score a pillar whose data is pending; mark it pending and cap the verdict as below.
+
+### Step 4: Map score to verdict, then apply overrides
+
+| Score | Verdict | Meaning |
+| ---: | --- | --- |
+| 80 to 100 | **Strong case for listing gain** | Heavy final-day QIB and NII demand, credible domestic anchors, valuation room, no deal-breakers |
+| 65 to 79 | **Favorable for listing gain** | Solid institutional backing and acceptable pricing; disciplined exit planning matters |
+| 50 to 64 | **Watch final day / Neutral** | Tight valuation, mixed anchors, or still awaiting final-day QIB demand |
+| Below 50 | **Avoid (high listing-loss risk)** | Weak QIB demand, no margin left on the table, exit-heavy OFS, or material red flags |
+
+If key data is missing and could change the outcome, the verdict is **Insufficient evidence** with the exact missing items and when they should appear.
+
+**Hard overrides (default heuristics, state them when applied):**
+- **Weak QIB:** if final-day QIB (ex-anchor) is still below about 2x past 2:00 PM IST on a Mainboard IPO, or the anchor book lacks credible institutions, cap the verdict at Watch final day / Neutral or downgrade to Avoid, whatever the valuation or financials.
+- **Before the final day:** never issue Strong or Favorable before Day 2/Day 3 institutional bids exist. Cap at Watch final day / Neutral with a trigger such as "upgrade only if final-day QIB exceeds Xx".
+- **Red flag:** downgrade to Avoid if a critical governance or regulatory red flag is verified (going-concern qualification, major fraud or regulatory action, unexplained profit surge with negative operating cash flow, proceeds routed to repay promoter/related-party loans).
+- A high score never overrides a serious, well-supported risk. Explain any override.
+
+Also give **bear / base / bull listing-price scenarios** with their assumptions, built from valuation, recent comparable listings, and demand data. These are illustrative scenarios, not predictions. Listing price and listing-day close can differ.
+
+### Step 5: Deliver the report (show everything, do not compress)
+
+1. **Listing snapshot:** company, board, filing stage and date, all dates, price band, lot and minimum investment, issue size with fresh/OFS %, 30-day and 90-day anchor unlock dates, freshness timestamp (IST)
+2. **Verdict box:** score `XX / 100`, verdict, confidence (High/Medium/Low), two-sentence thesis, and base-case scenario
+3. **Offer terms and category structure tables** (with free float)
+4. **Anchor book table**, one row per anchor where available
+5. **Day-by-day subscription table** with timestamps
+6. **Valuation tables:** offer vs peers; pre-IPO vs IPO
+7. **Financials table** (3 years plus stub, with operating cash flow)
+8. **Red-flag check:** each item with finding or "none found" and source
+9. **Sentiment and backdrop:** comparable recent listings, market context
+10. **Unofficial Market Chatter (Excluded from Score):** GMP table
+11. **100-point scorecard:** pillar, weight, points, evidence, and the arithmetic
+12. **Scenario table** (bear/base/bull)
+13. **Exit and risk checklist (general considerations, not instructions):** pre-open price discovery (about 9:00 to 9:45 AM IST), planned listing-day booking vs trailing stop discipline, SME lot-size and circuit-filter liquidity risk and any exchange listing-day price limits (verify current rules), and the 30-day and 90-day anchor unlock dates
+14. **Data gaps and conflicts**, with what each would change
+15. **Sources:** direct links with filing/publication dates and fetch times
+16. **Disclaimer:** general, evidence-based research for education, not SEBI-registered or individualized advice, not a guarantee; the decision is the user's
+
+## Gotchas
+
+- **No long-term verdicts.** Strong 3-year fundamentals do not rescue a cold QIB book or a valuation with no listing upside.
+- **Do not treat Day 1 as decisive.** Institutional demand tends to arrive on the final day afternoon; flag early timing in the verdict and confidence.
+- **SME friction.** SME stocks trade in fixed lots, may face tight circuit limits and listing-day price caps, and are less liquid. Always highlight exit friction.
+- **Stub-period P/E.** Annualize 6- or 9-month earnings carefully and flag seasonality before claiming a discount to peers.
+- **Do not recommend** a personal allocation, borrowing to invest, or trade execution. For a personal decision, name the unknowns (time horizon, risk capacity, liquidity needs, existing exposure) and keep it general.
+- **Personal data.** Check registrar allotment status only if the user asks about their application, and never ask for PAN or application numbers beyond what they volunteer.
