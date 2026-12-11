@@ -11,3 +11,5 @@ order book compared to peers in product based company\
 pre IPO PE vs IPO PE
 
 
+
+Hit rate of last 5 IPOs
